@@ -156,5 +156,6 @@ re-test mode and keep the PASS report as evidence.
 - `sample_hosts.txt`, `sample_report.txt`, `sample_report.json` — real sample run
 - `retest_demo.txt` — re-test mode demo (FAIL → PASS)
 - `DOCUMENTATION.md` / `SSHAudit-Documentation.pdf` — complete professional documentation in simple English (20 pages)
+- `SSHAudit-Presentation.pptx` / `.pdf` — 15-slide project presentation in Roman Urdu, with speaker notes
 - `DEMO_WRITEUP.md` — short demo script + one finding explained
 - `requirements.txt` — `paramiko`
