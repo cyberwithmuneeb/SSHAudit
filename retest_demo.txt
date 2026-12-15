@@ -1,0 +1,38 @@
+========================================================================
+SSHAudit 1.0.0 - SSH Server Security Report
+Lab-only audit: servers owned by the auditor / written permission.
+========================================================================
+
+Target      : 127.0.0.1:2224
+Audited (UTC): 2026-12-15T17:05:30+00:00
+Banner      : SSH-2.0-paramiko_5.1.0
+
+[PASS] SSH protocol version
+       Evidence: Banner: SSH-2.0-paramiko_5.1.0
+[PASS] Key exchange algorithms
+       Evidence: Offered: curve25519-sha256@libssh.org, diffie-hellman-group14-sha256, kex-strict-s-v00@openssh.com
+[PASS] Host key algorithms
+       Evidence: Offered: rsa-sha2-512, rsa-sha2-256
+[PASS] Cipher algorithms
+       Evidence: Offered: aes128-gcm@openssh.com, aes256-ctr, aes256-gcm@openssh.com
+[PASS] MAC algorithms
+       Evidence: Offered: hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com
+[PASS] Host key strength
+       Evidence: Type: ssh-rsa, size: 3072 bits, fingerprint: SHA256:DmssxNd0mABPbNN5tuPJFWVE+YjKFf8qf6e5mYy19fE
+[PASS] Authentication methods
+       Evidence: Allowed for 'audit': publickey
+[PASS] Password authentication
+       Evidence: Only key-based methods offered: publickey
+[PASS] Root login
+       Evidence: Server offered no authentication methods for root. Remote probe only - confirm 'PermitRootLogin' in sshd_config on the server.
+
+OVERALL: PASS - no weak settings found
+------------------------------------------------------------------------
+
+Re-test comparison (changes only)
+------------------------------------------------------------------------
+127.0.0.1:2224 | Cipher algorithms: FAIL -> PASS
+127.0.0.1:2224 | MAC algorithms: FAIL -> PASS
+127.0.0.1:2224 | Password authentication: FAIL -> PASS
+127.0.0.1:2224 | Root login: FAIL -> PASS
+127.0.0.1:2224 | OVERALL: FAIL - weak settings found, fix the FAIL items above -> PASS - no weak settings found

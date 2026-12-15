@@ -1,0 +1,222 @@
+[
+  {
+    "tool": "SSHAudit 1.0.0",
+    "target": "127.0.0.1:2222",
+    "audited_at_utc": "2026-12-15T17:05:22+00:00",
+    "banner": "SSH-2.0-paramiko_5.1.0",
+    "algorithms": {
+      "kex": [
+        "mlkem768x25519-sha256",
+        "curve25519-sha256@libssh.org",
+        "ecdh-sha2-nistp256",
+        "ecdh-sha2-nistp384",
+        "ecdh-sha2-nistp521",
+        "diffie-hellman-group16-sha512",
+        "diffie-hellman-group-exchange-sha256",
+        "diffie-hellman-group14-sha256",
+        "kex-strict-s-v00@openssh.com"
+      ],
+      "host_key": [
+        "rsa-sha2-512",
+        "rsa-sha2-256"
+      ],
+      "ciphers": [
+        "3des-cbc",
+        "aes256-ctr"
+      ],
+      "macs": [
+        "hmac-md5",
+        "hmac-sha1",
+        "hmac-sha2-256"
+      ],
+      "compression": [
+        "none"
+      ]
+    },
+    "host_key": {
+      "type": "ssh-rsa",
+      "bits": 3072,
+      "fingerprint_sha256": "SHA256:yYU8tMnwhc+lvGCowSGS6KKNgnNlsNCKKN29WWmaxrQ"
+    },
+    "auth": {
+      "username": "audit",
+      "allowed": [
+        "password",
+        "publickey"
+      ],
+      "none_auth_accepted": false
+    },
+    "root_auth": {
+      "username": "root",
+      "allowed": [
+        "password",
+        "publickey"
+      ],
+      "none_auth_accepted": false
+    },
+    "paramiko_error": null,
+    "scope": "Lab server owned by the auditor / tested with written permission.",
+    "checks": [
+      {
+        "name": "SSH protocol version",
+        "verdict": "PASS",
+        "evidence": "Banner: SSH-2.0-paramiko_5.1.0",
+        "recommendation": ""
+      },
+      {
+        "name": "Key exchange algorithms",
+        "verdict": "PASS",
+        "evidence": "Offered: mlkem768x25519-sha256, curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group16-sha512, diffie-hellman-group-exchange-sha256, diffie-hellman-group14-sha256, kex-strict-s-v00@openssh.com",
+        "recommendation": ""
+      },
+      {
+        "name": "Host key algorithms",
+        "verdict": "PASS",
+        "evidence": "Offered: rsa-sha2-512, rsa-sha2-256",
+        "recommendation": ""
+      },
+      {
+        "name": "Cipher algorithms",
+        "verdict": "FAIL",
+        "evidence": "Weak offered: 3des-cbc | All offered: 3des-cbc, aes256-ctr",
+        "recommendation": "Remove 3des-cbc, arcfour and CBC ciphers; keep aes*-gcm, aes*-ctr or chacha20-poly1305."
+      },
+      {
+        "name": "MAC algorithms",
+        "verdict": "FAIL",
+        "evidence": "Weak offered: hmac-md5, hmac-sha1 | All offered: hmac-md5, hmac-sha1, hmac-sha2-256",
+        "recommendation": "Remove hmac-md5 / hmac-sha1; keep hmac-sha2-256/512 (prefer -etm variants)."
+      },
+      {
+        "name": "Host key strength",
+        "verdict": "PASS",
+        "evidence": "Type: ssh-rsa, size: 3072 bits, fingerprint: SHA256:yYU8tMnwhc+lvGCowSGS6KKNgnNlsNCKKN29WWmaxrQ",
+        "recommendation": ""
+      },
+      {
+        "name": "Authentication methods",
+        "verdict": "PASS",
+        "evidence": "Allowed for 'audit': password, publickey",
+        "recommendation": ""
+      },
+      {
+        "name": "Password authentication",
+        "verdict": "FAIL",
+        "evidence": "Password-based login is offered (password, publickey). Passwords can be guessed/brute-forced.",
+        "recommendation": "Set 'PasswordAuthentication no' and 'KbdInteractiveAuthentication no'; use public-key login."
+      },
+      {
+        "name": "Root login",
+        "verdict": "FAIL",
+        "evidence": "Root password login is offered (password, publickey).",
+        "recommendation": "Set 'PermitRootLogin no' (or prohibit-password) and use a normal user + sudo. Remote probe only - confirm 'PermitRootLogin' in sshd_config on the server."
+      }
+    ],
+    "overall": "FAIL - weak settings found, fix the FAIL items above"
+  },
+  {
+    "tool": "SSHAudit 1.0.0",
+    "target": "127.0.0.1:2223",
+    "audited_at_utc": "2026-12-15T17:05:22+00:00",
+    "banner": "SSH-2.0-paramiko_5.1.0",
+    "algorithms": {
+      "kex": [
+        "curve25519-sha256@libssh.org",
+        "diffie-hellman-group14-sha256",
+        "kex-strict-s-v00@openssh.com"
+      ],
+      "host_key": [
+        "rsa-sha2-512",
+        "rsa-sha2-256"
+      ],
+      "ciphers": [
+        "aes128-gcm@openssh.com",
+        "aes256-ctr",
+        "aes256-gcm@openssh.com"
+      ],
+      "macs": [
+        "hmac-sha2-256-etm@openssh.com",
+        "hmac-sha2-512-etm@openssh.com"
+      ],
+      "compression": [
+        "none"
+      ]
+    },
+    "host_key": {
+      "type": "ssh-rsa",
+      "bits": 3072,
+      "fingerprint_sha256": "SHA256:U7zaZnbPtG87rGD/16nDsEppn43VVLbipAGs/oUzCCY"
+    },
+    "auth": {
+      "username": "audit",
+      "allowed": [
+        "publickey"
+      ],
+      "none_auth_accepted": false
+    },
+    "root_auth": {
+      "username": "root",
+      "allowed": [],
+      "none_auth_accepted": false
+    },
+    "paramiko_error": null,
+    "scope": "Lab server owned by the auditor / tested with written permission.",
+    "checks": [
+      {
+        "name": "SSH protocol version",
+        "verdict": "PASS",
+        "evidence": "Banner: SSH-2.0-paramiko_5.1.0",
+        "recommendation": ""
+      },
+      {
+        "name": "Key exchange algorithms",
+        "verdict": "PASS",
+        "evidence": "Offered: curve25519-sha256@libssh.org, diffie-hellman-group14-sha256, kex-strict-s-v00@openssh.com",
+        "recommendation": ""
+      },
+      {
+        "name": "Host key algorithms",
+        "verdict": "PASS",
+        "evidence": "Offered: rsa-sha2-512, rsa-sha2-256",
+        "recommendation": ""
+      },
+      {
+        "name": "Cipher algorithms",
+        "verdict": "PASS",
+        "evidence": "Offered: aes128-gcm@openssh.com, aes256-ctr, aes256-gcm@openssh.com",
+        "recommendation": ""
+      },
+      {
+        "name": "MAC algorithms",
+        "verdict": "PASS",
+        "evidence": "Offered: hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com",
+        "recommendation": ""
+      },
+      {
+        "name": "Host key strength",
+        "verdict": "PASS",
+        "evidence": "Type: ssh-rsa, size: 3072 bits, fingerprint: SHA256:U7zaZnbPtG87rGD/16nDsEppn43VVLbipAGs/oUzCCY",
+        "recommendation": ""
+      },
+      {
+        "name": "Authentication methods",
+        "verdict": "PASS",
+        "evidence": "Allowed for 'audit': publickey",
+        "recommendation": ""
+      },
+      {
+        "name": "Password authentication",
+        "verdict": "PASS",
+        "evidence": "Only key-based methods offered: publickey",
+        "recommendation": ""
+      },
+      {
+        "name": "Root login",
+        "verdict": "PASS",
+        "evidence": "Server offered no authentication methods for root. Remote probe only - confirm 'PermitRootLogin' in sshd_config on the server.",
+        "recommendation": ""
+      }
+    ],
+    "overall": "PASS - no weak settings found"
+  }
+]
