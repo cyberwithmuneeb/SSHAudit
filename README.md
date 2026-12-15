@@ -155,5 +155,6 @@ re-test mode and keep the PASS report as evidence.
 - `tests/test_ssh_audit.py` — unit tests
 - `sample_hosts.txt`, `sample_report.txt`, `sample_report.json` — real sample run
 - `retest_demo.txt` — re-test mode demo (FAIL → PASS)
+- `DOCUMENTATION.md` / `SSHAudit-Documentation.pdf` — complete professional documentation in simple English (20 pages)
 - `DEMO_WRITEUP.md` — short demo script + one finding explained
 - `requirements.txt` — `paramiko`
